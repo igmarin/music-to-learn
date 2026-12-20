@@ -39,6 +39,7 @@ jobs:
           llm_model: claude-sonnet-5-5
           llm_use_anthropic: 'true'
           llm_protocol: anthropic
-          llm_extra_body: '{}'
+          # The model's own effort; `effort` below is ocr's review rounds.
+          llm_extra_body: '{"output_config": {"effort": "medium"}}'
           effort: medium
           max_tokens_budget: '500000'
