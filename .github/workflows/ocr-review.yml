@@ -1,10 +1,9 @@
 name: ocr PR Review
 
-# One review per PR, not one per push, to limit API spend. To review again after
-# new pushes: `gh pr ready --undo && gh pr ready`.
+# Reviews every push to a non-draft PR. A new push cancels the review in progress.
 on:
   pull_request:
-    types: [opened, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -42,4 +41,6 @@ jobs:
           # The model's own effort; `effort` below is ocr's review rounds.
           llm_extra_body: '{"output_config": {"effort": "medium"}}'
           effort: medium
+          # Do not repeat inline comments already posted on the same lines.
+          incremental: 'true'
           max_tokens_budget: '500000'
